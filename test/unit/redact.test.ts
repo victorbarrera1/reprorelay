@@ -41,6 +41,12 @@ describe("redact", () => {
   });
 });
 
+describe("redact on Windows-style paths", () => {
+  it("hides a user folder written with forward slashes", () => {
+    expect(redact("at C:/Users/runneradmin/app/src/cart.ts:3:9")).toBe("at ~/app/src/cart.ts:3:9");
+  });
+});
+
 describe("trimStack", () => {
   it("drops dependency and Node frames and says how many were omitted", () => {
     const raw = [
