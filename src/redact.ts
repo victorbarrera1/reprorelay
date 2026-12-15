@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -22,6 +23,14 @@ const SECRET_PATTERNS: Array<[RegExp, string]> = [
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function realPath(p: string): string {
+  try {
+    return fs.realpathSync.native(p);
+  } catch {
+    return p;
+  }
 }
 
 function pathVariants(p: string): string[] {
@@ -54,8 +63,14 @@ export function redact(text: string, options: RedactOptions = {}): string {
   for (const extra of options.extraPaths ?? []) replacements.push(extra);
   const tmp = os.tmpdir();
   replacements.push({ path: tmp, label: "<tmp>" });
+  const realTmp = realPath(tmp);
+  if (realTmp !== tmp) replacements.push({ path: realTmp, label: "<tmp>" });
   const home = os.homedir();
-  if (home && home !== "/") replacements.push({ path: home, label: "~" });
+  if (home && home !== "/") {
+    replacements.push({ path: home, label: "~" });
+    const realHome = realPath(home);
+    if (realHome !== home) replacements.push({ path: realHome, label: "~" });
+  }
 
   const expanded: Array<{ path: string; label: string }> = [];
   for (const r of replacements) {
@@ -63,13 +78,16 @@ export function redact(text: string, options: RedactOptions = {}): string {
   }
   expanded.sort((a, b) => b.path.length - a.path.length);
   for (const r of expanded) {
-    out = out.replace(new RegExp(escapeRegExp(r.path), "g"), r.label);
+    // Windows paths are case-insensitive and runners may print c:\ or C:\.
+    // Only whole path segments: /Users/runner must not eat part of /Users/runneradmin.
+    const flags = process.platform === "win32" ? "gi" : "g";
+    out = out.replace(new RegExp(`${escapeRegExp(r.path)}(?![\\w.-])`, flags), r.label);
   }
 
   // Generic personal and temporary locations that were not covered above.
   out = out
+    .replace(/[A-Za-z]:[\\/]Users[\\/][^\\/\s:)"']+/g, "~")
     .replace(/\/(?:Users|home)\/[^/\s:)"']+/g, "~")
-    .replace(/[A-Za-z]:\\Users\\[^\\\s:)"']+/g, "~")
     .replace(/\/(?:private\/)?var\/folders\/[^\s:)"']+/g, "<tmp>")
     .replace(/(?<![\w.])\/tmp\/[^\s:)"']+/g, "<tmp>");
 

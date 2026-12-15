@@ -92,7 +92,8 @@ describe("replay in a second session", () => {
   it("is inconclusive when the test was deleted", async () => {
     const repo = cartSession("deleted");
     const testFile = path.join(repo, "test", "cart.test.ts");
-    fs.writeFileSync(testFile, fs.readFileSync(testFile, "utf8").replace(/\n  it\("applies[\s\S]*?\n  }\);\n/, "\n"));
+    fs.writeFileSync(testFile, fs.readFileSync(testFile, "utf8").replace(/\r?\n  it\("applies[\s\S]*?\r?\n  }\);\r?\n/, "\n"));
+    expect(fs.readFileSync(testFile, "utf8")).not.toContain("applies a 10% discount");
     const result = await replay({ repo, caseData: handoff });
     expect(result.verdict).toBe("inconclusive");
     expect(result.reason).toMatch(/no longer exists/);

@@ -41,6 +41,22 @@ describe("redact", () => {
   });
 });
 
+describe("redact on path boundaries", () => {
+  it("does not replace a folder that only starts with the same name", () => {
+    const repo = path.resolve("/work/cart");
+    const out = redact(`${repo}-old/x and ${repo}/y`, { repoRoots: [repo] });
+    expect(out).toContain("cart-old/x");
+    expect(out).toContain("<repo>/y");
+    expect(out).not.toContain("<repo>-old");
+  });
+});
+
+describe("redact on Windows-style paths", () => {
+  it("hides a user folder written with forward slashes", () => {
+    expect(redact("at C:/Users/runneradmin/app/src/cart.ts:3:9")).toBe("at ~/app/src/cart.ts:3:9");
+  });
+});
+
 describe("trimStack", () => {
   it("drops dependency and Node frames and says how many were omitted", () => {
     const raw = [
