@@ -1,0 +1,7 @@
+# Project-scoped Codex config. Codex only loads .codex/config.toml in trusted projects.
+[mcp_servers.reprorelay]
+command = "reprorelay"
+args = ["mcp", "--root", "."]
+startup_timeout_sec = 20
+# Replay runs a real test in a new process; allow more than the 60 s default.
+tool_timeout_sec = 180

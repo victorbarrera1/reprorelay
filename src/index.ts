@@ -1,0 +1,12 @@
+export { capture, replay, captureExitCode, verdictExitCode, VERDICTS } from "./engine.js";
+export type { CaptureOptions, CaptureResult, ReplayOptions, ReplayResult, Verdict, EnvironmentReport } from "./engine.js";
+export { CaseSchema, parseCase, parseCaseText, readCaseFile } from "./case.js";
+export type { ReproCase } from "./case.js";
+export { ConfigSchema, loadConfig } from "./config.js";
+export type { ReproConfig, TestEntry } from "./config.js";
+export { renderCard } from "./card.js";
+export { extractSignature, diffSignatures } from "./signature.js";
+export { redact } from "./redact.js";
+export { ExitCode, ReproRelayError } from "./errors.js";
+export { createMcpServer, startStdioServer } from "./mcp-server.js";
+export { CASE_SCHEMA, CONFIG_SCHEMA, RESULT_SCHEMA, TOOL_VERSION } from "./version.js";

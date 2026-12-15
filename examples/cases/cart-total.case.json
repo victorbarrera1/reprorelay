@@ -1,0 +1,70 @@
+{
+  "schema": "reprorelay.case/v1",
+  "id": "cart-total-7466ea30afc227a4",
+  "createdAt": "2026-12-15T08:13:52.515Z",
+  "tool": {
+    "name": "reprorelay",
+    "version": "0.1.0"
+  },
+  "goal": "Make the cart total apply the discount to every line",
+  "test": {
+    "id": "cart-total",
+    "runner": "vitest",
+    "file": "test/cart.test.ts",
+    "name": "cart > applies a 10% discount to the whole cart"
+  },
+  "expected": "A 10% discount on a cart worth 100 totals 90",
+  "requirements": {
+    "node": ">=20",
+    "runner": "vitest",
+    "runnerMajor": 5
+  },
+  "environment": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "runnerVersion": "5.1.2"
+  },
+  "git": {
+    "commit": "43b90a358deb729a0cd1280b877bf0ed2acd7b79",
+    "branch": "feature/extracto",
+    "dirty": false
+  },
+  "fingerprints": {
+    "dependencies": {
+      "manifest": {
+        "path": "package.json",
+        "sha256": "a0f5ccc914b47f5507b44c66c200b9af50e7f4896200b723173cf222e90e1393"
+      },
+      "lockfile": null
+    },
+    "files": [
+      {
+        "path": "src/cart.ts",
+        "sha256": "9c75aea4f5ca7a371ae051493c4591b1ab1aae3f595a044538cc603280adfb61"
+      },
+      {
+        "path": "test/cart.test.ts",
+        "sha256": "ed415acede303763125295555eb2e4c06205a19dc62df57de6838c6fbd368b18"
+      }
+    ]
+  },
+  "failure": {
+    "status": "failed",
+    "signature": {
+      "errorName": "AssertionError",
+      "message": "expected 94 to be 90 // Object.is equality",
+      "cause": "test/cart.test.ts",
+      "hash": "7466ea30afc227a4"
+    },
+    "excerpt": "AssertionError: expected 94 to be 90 // Object.is equality\n    at <repo>/test/cart.test.ts:15:43\n    … 9 frame(s) from dependencies omitted"
+  },
+  "attempts": [
+    {
+      "summary": "Rounded each line before summing; total still 94"
+    },
+    {
+      "summary": "Applied the discount after tax; the test has no tax, total still 94"
+    }
+  ]
+}

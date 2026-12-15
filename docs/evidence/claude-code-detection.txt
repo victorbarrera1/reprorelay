@@ -1,0 +1,24 @@
+# Claude Code detection evidence (captured 2026-12-15, Linux x64 container, Node.js v22.23.5)
+# ReproRelay installed globally from the packed tarball: npm install -g ./reprorelay-0.1.0.tgz
+# Repository: a temporary copy of examples/cart.
+
+$ claude --version
+2.1.347 (Claude Code)
+
+# 1) examples/clients/claude-code/.mcp.json copied to the repository root
+$ claude mcp get reprorelay
+reprorelay:
+  Scope: Project config (shared via .mcp.json)
+  Status: ⏸ Pending approval (run `claude` to approve)
+  Type: stdio
+  Command: reprorelay
+  Args: mcp --root .
+# Result: the project file is parsed; Claude Code waits for the interactive approval of project servers.
+
+# 2) Same command registered at local scope (no interactive approval needed) for the health check
+$ claude mcp add reprorelay -s local -- reprorelay mcp --root .
+$ claude mcp list
+reprorelay: reprorelay mcp --root . - √ Connected
+$ claude mcp remove reprorelay -s local
+
+# Not done: invoking capture/replay from a Claude Code conversation (needs an interactive model session).

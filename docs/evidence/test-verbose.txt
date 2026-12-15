@@ -1,0 +1,69 @@
+$ npx vitest run --reporter=verbose
+
+ RUN  v5.1.2 <clean clone>
+
+ ✓ test/integration/cli.test.ts > reprorelay CLI > prints help and version 243ms
+ ✓ test/integration/cli.test.ts > reprorelay CLI > writes case.json and the Markdown card on capture 1ms
+ ✓ test/integration/cli.test.ts > reprorelay CLI > returns documented exit codes for usage and config errors 1119ms
+ ✓ test/integration/cli.test.ts > reprorelay CLI > replays with versioned JSON output in another session 657ms
+ ✓ test/integration/cli.test.ts > reprorelay CLI > uses exit 10 for fixed and honours --expect 1951ms
+ ✓ test/integration/cli.test.ts > reprorelay CLI > rejects an unsafe case read from stdin with exit 3 and a JSON error 254ms
+ ✓ test/integration/cli.test.ts > reprorelay CLI > validates, lists and renders an issue body 378ms
+ ✓ test/integration/engine.test.ts > capture > records goal, test, expected result, fingerprints, signature and attempts 3ms
+ ✓ test/integration/engine.test.ts > capture > does not leak personal paths or secrets 1ms
+ ✓ test/integration/engine.test.ts > capture > refuses to capture a passing test and unknown ids 471ms
+ ✓ test/integration/engine.test.ts > replay in a second session > reproduces the same failure without any conversation history 547ms
+ ✓ test/integration/engine.test.ts > replay in a second session > reports that the test now passes after the fix, with the file change listed separately 522ms
+ ✓ test/integration/engine.test.ts > replay in a second session > marks a different failure when the stable message changes 520ms
+ ✓ test/integration/engine.test.ts > replay in a second session > marks a different failure when the cause changes 497ms
+ ✓ test/integration/engine.test.ts > replay in a second session > is inconclusive when the test was deleted 496ms
+ ✓ test/integration/engine.test.ts > replay in a second session > is inconclusive when the id left the allowlist 7ms
+ ✓ test/integration/engine.test.ts > replay in a second session > explains an incompatible requirement instead of running 9ms
+ ✓ test/integration/engine.test.ts > replay in a second session > explains when this machine does not meet the case requirement 6ms
+ ✓ test/integration/engine.test.ts > replay in a second session > uses the local allowlist, not the case, to choose what runs 505ms
+ ✓ test/integration/mcp.test.ts > MCP server through `reprorelay mcp` > initialises over stdio, lists tools and validates arguments 776ms
+ ✓ test/unit/case.test.ts > parseCase > accepts a valid case 9ms
+ ✓ test/unit/case.test.ts > parseCase > rejects a case that supplies a shell command 1ms
+ ✓ test/unit/case.test.ts > parseCase > rejects nested execution settings such as env or runner args 1ms
+ ✓ test/unit/case.test.ts > parseCase > rejects unknown fields and paths that leave the repository 2ms
+ ✓ test/unit/case.test.ts > parseCase > rejects a requirement that is not a version range 1ms
+ ✓ test/unit/case.test.ts > parseCase > rejects invalid JSON and wrong schema versions 1ms
+ ✓ test/unit/config.test.ts > loadConfig > loads the allowlist 7ms
+ ✓ test/unit/config.test.ts > loadConfig > reports a missing config 2ms
+ ✓ test/unit/config.test.ts > loadConfig > rejects unknown runners, unknown fields and escaping paths 2ms
+ ✓ test/unit/config.test.ts > loadConfig > reports malformed JSON 1ms
+ ✓ test/unit/signature.test.ts > extractSignature > normalises an assertion failure and ignores line numbers 5ms
+ ✓ test/unit/signature.test.ts > extractSignature > records the function and file where a thrown error starts 1ms
+ ✓ test/unit/signature.test.ts > extractSignature > reports which fields changed 1ms
+ ✓ test/unit/signature.test.ts > extractSignature > does not leak absolute paths that appear inside the message 1ms
+ ✓ test/unit/redact.test.ts > redact > replaces the repository root, home and temp paths 3ms
+ ✓ test/unit/redact.test.ts > redact > removes common secrets 1ms
+ ✓ test/unit/redact.test.ts > redact > strips ANSI colours, timestamps and durations but keeps assertion values 1ms
+ ✓ test/unit/redact.test.ts > redact > clips long text 1ms
+ ✓ test/unit/redact.test.ts > trimStack > drops dependency and Node frames and says how many were omitted 1ms
+ ✓ test/unit/redact.test.ts > trimStack > leaves text without stack frames unchanged 0ms
+ ✓ test/unit/semver.test.ts > semver > v22.4.0 satisfies >=20 -> true 2ms
+ ✓ test/unit/semver.test.ts > semver > v18.19.0 satisfies >=20 -> false 0ms
+ ✓ test/unit/semver.test.ts > semver > 22.4.0 satisfies ^22.1 -> true 0ms
+ ✓ test/unit/semver.test.ts > semver > 23.0.0 satisfies ^22.1 -> false 0ms
+ ✓ test/unit/semver.test.ts > semver > 22.4.0 satisfies 22.x -> true 0ms
+ ✓ test/unit/semver.test.ts > semver > 22.4.0 satisfies >=20 <22 -> false 0ms
+ ✓ test/unit/semver.test.ts > semver > 21.9.9 satisfies >=20 <22 -> true 0ms
+ ✓ test/unit/semver.test.ts > semver > 22.4.0 satisfies ~22.4 -> true 0ms
+ ✓ test/unit/semver.test.ts > semver > 22.5.0 satisfies ~22.4 -> false 1ms
+ ✓ test/unit/semver.test.ts > semver > 22.4.0 satisfies * -> true 0ms
+ ✓ test/unit/semver.test.ts > semver > rejects malformed ranges 0ms
+ ✓ test/unit/semver.test.ts > semver > extracts the major version 0ms
+ ✓ test/unit/card.test.ts > renderCard > summarises goal, failure, attempts and replay instructions 3ms
+ ✓ test/unit/card.test.ts > renderCard > adds a receiver checklist in issue mode 0ms
+ ✓ test/unit/card.test.ts > renderCard > neutralises Markdown and HTML coming from the case 1ms
+
+ Test Files  9 passed (9)
+      Tests  55 passed (55)
+   Start at  08:16:30
+   Duration  12.01s (tests 95%, import 4%, transform 1%)
+
+    Isolate  9 workers spawned · ~126ms startup each (spawn + environment, per file)
+             at least ~1.01s faster with isolate: false — reuses workers across files instead of one per file
+
+exit 0

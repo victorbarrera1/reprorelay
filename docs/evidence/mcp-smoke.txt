@@ -1,0 +1,19 @@
+$ npm run test:mcp
+
+> reprorelay@0.1.0 test:mcp
+> npm run build && node scripts/mcp-smoke.mjs
+
+
+> reprorelay@0.1.0 build
+> tsc -p tsconfig.build.json
+
+PASS  initialize · reprorelay 0.1.0
+PASS  tools/list exposes capture and replay · capture, replay
+PASS  capture returns a case · Captured AssertionError: expected 94 to be 90 // Object.is equality
+PASS  replay in another copy reproduces · Same failure reproduced.
+PASS  replay after the fix reports fixed · The test now passes.
+PASS  unsafe inline case is rejected
+PASS  repo outside the root is refused
+
+MCP smoke: 7/7 checks passed
+exit 0
