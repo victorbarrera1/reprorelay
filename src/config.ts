@@ -14,7 +14,7 @@ const range = z.string().max(64).refine(isValidRange, "must be a version range s
 export const TestEntrySchema = z.strictObject({
   runner: z.enum(["vitest"]),
   file: relPath,
-  /** Full test name: describe titles and test title joined by single spaces. */
+  /** Full test name: describe titles and test title joined by " > ", e.g. "cart > applies a discount". */
   name: z.string().min(1).max(300),
   goal: z.string().max(500).optional(),
   expected: z.string().max(500).optional(),

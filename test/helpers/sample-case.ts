@@ -11,7 +11,7 @@ export function sampleCase(): ReproCase {
       id: "cart-total",
       runner: "vitest",
       file: "test/cart.test.ts",
-      name: "cart applies a 10% discount to the whole cart",
+      name: "cart > applies a 10% discount to the whole cart",
     },
     expected: "A 10% discount on a 100 cart totals 90",
     requirements: { node: ">=20", runner: "vitest", runnerMajor: 5 },
