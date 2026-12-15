@@ -12,7 +12,7 @@ import {
   type FileChange,
   type GitState,
 } from "./fingerprint.js";
-import { clip, redact } from "./redact.js";
+import { clip, redact, trimStack } from "./redact.js";
 import { resolveVitest, runVitestTest, type RunOutcome, type RunnerInfo } from "./runner/vitest.js";
 import { majorOf, satisfies } from "./semver.js";
 import { diffSignatures, extractSignature, type FailureSignature, type SignatureDifference } from "./signature.js";
@@ -127,7 +127,7 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   }
 
   const signature = extractSignature(outcome.failure ?? "", roots);
-  const excerpt = clip(redact(outcome.failure ?? "", { repoRoots: roots }), 4000);
+  const excerpt = clip(trimStack(redact(outcome.failure ?? "", { repoRoots: roots })), 4000);
   const git = await readGitState(loaded.repoRoot);
   const created = options.now ?? new Date();
   const attempts = (options.attempts ?? [])
