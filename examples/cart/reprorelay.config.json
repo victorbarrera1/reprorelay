@@ -1,0 +1,21 @@
+{
+  "schema": "reprorelay.config/v1",
+  "tests": {
+    "cart-total": {
+      "runner": "vitest",
+      "file": "test/cart.test.ts",
+      "name": "cart > applies a 10% discount to the whole cart",
+      "goal": "Make the cart total apply the discount to every line",
+      "expected": "A 10% discount on a cart worth 100 totals 90",
+      "relevantFiles": ["src/cart.ts"],
+      "requirements": { "node": ">=20" },
+      "timeoutMs": 60000
+    },
+    "cart-subtotal": {
+      "runner": "vitest",
+      "file": "test/cart.test.ts",
+      "name": "cart > sums line items",
+      "relevantFiles": ["src/cart.ts"]
+    }
+  }
+}
