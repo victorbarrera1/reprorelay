@@ -91,6 +91,31 @@ export function redact(text: string, options: RedactOptions = {}): string {
 }
 
 /** Truncate text to a maximum number of characters, marking the cut. */
+const STACK_FRAME = /^\s*at\s/;
+const NOISE_FRAME = /node_modules[\\/]|\(node:|\bnode:internal|<anonymous>/;
+
+/**
+ * Keep an error excerpt readable: drop stack frames from dependencies and Node internals,
+ * and collapse what was removed into a single line.
+ */
+export function trimStack(text: string): string {
+  const out: string[] = [];
+  let dropped = 0;
+  for (const line of text.split("\n")) {
+    if (STACK_FRAME.test(line) && NOISE_FRAME.test(line)) {
+      dropped += 1;
+      continue;
+    }
+    if (dropped > 0) {
+      out.push(`    … ${dropped} frame(s) from dependencies omitted`);
+      dropped = 0;
+    }
+    out.push(line);
+  }
+  if (dropped > 0) out.push(`    … ${dropped} frame(s) from dependencies omitted`);
+  return out.join("\n");
+}
+
 export function clip(text: string, max: number): string {
   if (text.length <= max) return text;
   return `${text.slice(0, Math.max(0, max - 14))}\n…[truncated]`;
