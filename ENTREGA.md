@@ -2,9 +2,10 @@
 
 ## Estado
 
-MVP terminado y probado en Linux con Node 22. **No está publicado**: no hay repositorio en
-GitHub, no se hizo `git push` ni `npm publish`. La publicación espera la autorización de
-victorbarrera1.
+MVP terminado. Subido el 2026-12-15, con autorización de victorbarrera1, al repositorio
+**privado** https://github.com/victorbarrera1/reprorelay (ramas `main` y `develop`). No se hizo
+público ni se publicó en npm. El servidor no aceptó subir el tag; queda para subirlo con
+`git push origin v0.1.0`.
 
 ReproRelay pasa un test que falla de un agente a otro como una ficha segura (`case.json`).
 La otra sesión la repite sin historial y recibe un veredicto: `reproduced`,
@@ -36,8 +37,12 @@ Linux x86_64 · Node.js v22.23.5 · npm 10.9.9 · TypeScript 7.0.2 · Vitest 5.1
 | `npm test` | 9 archivos, **55 de 55 pruebas pasan** | `docs/evidence/test.txt`, `test-verbose.txt` |
 | `npm run demo` | capture, reproducido y corregido: 3 de 3 PASS, 2,0 s | `docs/evidence/demo.txt` |
 | `npm run test:mcp` | **7 de 7** comprobaciones MCP con el cliente oficial del SDK | `docs/evidence/mcp-smoke.txt` |
+| GitHub Actions | **6 de 6 trabajos en verde**: Ubuntu, macOS y Windows con Node 22 y 24 (typecheck, build, pruebas, demo y MCP) | ejecución 49577750619 de la rama `feature/windows` |
 
-Las 55 pruebas: 35 unitarias (redacción, requisitos de versión, firma, ficha, configuración,
+La primera ejecución de la CI falló en Windows (2 pruebas) y, tras el primer arreglo, en macOS
+(1 prueba). Se corrigieron en `feature/windows` y la suite pasó a 58 pruebas.
+
+Las 55 pruebas del clon limpio: 35 unitarias (redacción, requisitos de versión, firma, ficha, configuración,
 ficha Markdown) y 20 de integración (motor 12, CLI 7, MCP 1).
 
 Criterios de aceptación cubiertos por pruebas de integración: otra sesión reproduce el fallo
@@ -60,8 +65,7 @@ El servidor MCP en sí está verificado con el cliente oficial del SDK (7 de 7).
 
 - Solo Vitest en 0.1.0, una prueba por ficha.
 - Si un refactor mueve el código que falla a otro archivo, el veredicto es `different-failure`.
-- Solo se ejecutó en Linux con Node 22; macOS, Windows y Node 24 están en la CI pero la CI no ha
-  corrido porque no hay push.
+- Los clientes MCP Codex, Cursor y Antigravity siguen sin probarse.
 - La redacción de secretos se basa en patrones; conviene revisar la ficha antes de compartirla.
 
 ## Siguiente tarea
@@ -69,7 +73,7 @@ El servidor MCP en sí está verificado con el cliente oficial del SDK (7 de 7).
 Probar una llamada real a `capture` y `replay` desde Claude Code, Codex, Cursor y Antigravity,
 y guardar la evidencia en `docs/evidence/`.
 
-## Para publicar en GitHub
+## Para hacerlo público en GitHub
 
 - **Descripción corta:** Hand a failing test from one coding agent to another as a safe, replayable case. CLI + MCP server, local-first.
 - **Topics:** `mcp`, `model-context-protocol`, `ai-agents`, `coding-agents`, `debugging`, `reproducible-builds`, `vitest`, `typescript`, `cli`, `developer-tools`
