@@ -20,3 +20,10 @@ All notable changes to this project are documented here. The format follows
   executable-looking keys.
 - Example cart project, example cases, client configuration files for Claude Code, Codex,
   Cursor and Antigravity, issue template, JSON Schemas and a 20-second demo.
+
+### Fixed (before the first tag was published)
+
+- Windows: the error cause is found when the repository path arrives as an 8.3 short name,
+  and paths compare without case.
+- Redaction replaces paths only at folder boundaries and also hides `C:/Users/<name>`.
+- Line endings are fixed to LF with `.gitattributes`.

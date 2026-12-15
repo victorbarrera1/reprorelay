@@ -23,11 +23,15 @@ const DEFAULT_NODE_RANGE = ">=20";
 
 function repoRootsOf(root: string): string[] {
   const roots = [path.resolve(root)];
-  try {
-    const real = fs.realpathSync(root);
-    if (!roots.includes(real)) roots.push(real);
-  } catch {
-    // keep the resolved path only
+  // realpathSync.native also expands Windows 8.3 short names (C:\\Users\\RUNNER~1), which
+  // test runners print in their long form.
+  for (const resolve of [fs.realpathSync, fs.realpathSync.native]) {
+    try {
+      const real = resolve(root);
+      if (!roots.includes(real)) roots.push(real);
+    } catch {
+      // keep the paths found so far
+    }
   }
   return roots;
 }

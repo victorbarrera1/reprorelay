@@ -14,5 +14,6 @@ clone path, shown as `<clean clone>`.
 | `mcp-smoke.txt` | `npm run test:mcp` | 7/7 MCP checks passed |
 | `claude-code-detection.txt` | `claude mcp get` / `claude mcp list` | project file parsed; server `√ Connected`; no tool call made |
 
-Not recorded: macOS, Windows, Node 24, and the Codex, Cursor and Antigravity clients.
-The GitHub Actions workflow has not run yet because nothing has been pushed.
+Not recorded here: the Codex, Cursor and Antigravity clients. macOS, Windows and Node 24 are
+covered by GitHub Actions, where all six jobs passed after the Windows and macOS fixes
+(58 tests by then).

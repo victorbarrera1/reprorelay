@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { clip, redact } from "./redact.js";
@@ -28,6 +29,18 @@ function toFsPath(raw: string): string {
   return raw;
 }
 
+/** Resolve symlinks and Windows 8.3 short names when the path exists. */
+function realPath(p: string): string {
+  try {
+    return fs.realpathSync.native(p);
+  } catch {
+    return p;
+  }
+}
+
+/** Windows paths compare without case; POSIX paths compare as they are. */
+const comparable = process.platform === "win32" ? (p: string) => p.toLowerCase() : (p: string) => p;
+
 export function hashSignature(errorName: string, message: string, cause: string | null): string {
   return createHash("sha256")
     .update(JSON.stringify([errorName, message, cause]))
@@ -54,14 +67,15 @@ export function extractSignature(raw: string, repoRoots: string[]): FailureSigna
   const message = clip(head.trim(), 2000);
 
   let cause: string | null = null;
-  const roots = repoRoots.map((r) => path.resolve(r));
+  const roots = repoRoots.map((r) => realPath(path.resolve(r)));
   for (const line of frameLines) {
     const m = FRAME.exec(line);
     if (!m) continue;
     const fn = m[1]?.trim();
-    const file = path.resolve(toFsPath(m[2] ?? ""));
+    const file = realPath(path.resolve(toFsPath(m[2] ?? "")));
     if (file.split(path.sep).includes("node_modules")) continue;
-    const root = roots.find((r) => file === r || file.startsWith(r + path.sep));
+    const key = comparable(file);
+    const root = roots.find((r) => key === comparable(r) || key.startsWith(comparable(r + path.sep)));
     if (!root) continue;
     const rel = path.relative(root, file).split(path.sep).join("/");
     cause = fn && SIMPLE_FN.test(fn) && !fn.startsWith("Object.") ? `${rel}#${fn}` : rel;
