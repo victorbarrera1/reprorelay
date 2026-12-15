@@ -1,0 +1,81 @@
+{
+  "title": "ReproRelay config (reprorelay.config/v1)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string",
+      "const": "reprorelay.config/v1"
+    },
+    "tests": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "runner": {
+            "type": "string",
+            "enum": [
+              "vitest"
+            ]
+          },
+          "file": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "expected": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "relevantFiles": {
+            "maxItems": 50,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requirements": {
+            "type": "object",
+            "properties": {
+              "node": {
+                "type": "string",
+                "maxLength": 64
+              }
+            },
+            "additionalProperties": false
+          },
+          "timeoutMs": {
+            "type": "integer",
+            "minimum": 1000,
+            "maximum": 600000
+          }
+        },
+        "required": [
+          "runner",
+          "file",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "tests"
+  ],
+  "additionalProperties": false
+}
