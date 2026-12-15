@@ -23,6 +23,15 @@
   "engines": {
     "node": ">=20"
   },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "reprorelay": "dist/cli.js",
     "reprorelay-mcp": "dist/mcp.js"
@@ -40,7 +49,8 @@
     "pretest": "npm run build",
     "test": "vitest run",
     "demo": "npm run build && node scripts/demo.mjs",
-    "test:mcp": "npm run build && node scripts/mcp-smoke.mjs"
+    "test:mcp": "npm run build && node scripts/mcp-smoke.mjs",
+    "schema": "npm run build && node scripts/gen-schema.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
