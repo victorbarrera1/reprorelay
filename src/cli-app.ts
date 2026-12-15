@@ -276,6 +276,11 @@ export async function runCli(argv: string[], io: Io): Promise<ExitCodeValue> {
         );
         return ExitCode.ok;
       }
+      case "mcp": {
+        const { startStdioServer } = await import("./mcp-server.js");
+        await startStdioServer({ root: path.resolve(io.cwd, values.root ?? values.repo ?? ".") });
+        return ExitCode.ok;
+      }
       default:
         throw usage(`Unknown command "${command}".`);
     }
