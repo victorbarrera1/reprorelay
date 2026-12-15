@@ -31,15 +31,7 @@ reprorelay replay cart-total.case.json
 ```text
 AssertionError: expected 94 to be 90 // Object.is equality
     at <repo>/test/cart.test.ts:15:43
-    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35
-    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26
-    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20
-    at new Promise (<anonymous>)
-    at runWithCancel (file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)
-    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20
-    at new Promise (<anonymous>)
-    at runWithTimeout (file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)
-    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64
+    … 9 frame(s) from dependencies omitted
 ```
 
 ## Discarded attempts
@@ -49,9 +41,9 @@ AssertionError: expected 94 to be 90 // Object.is equality
 
 ## Captured state
 
-- Captured: 2026-12-15T08:09:26.320Z with reprorelay 0.1.0
+- Captured: 2026-12-15T08:13:52.515Z with reprorelay 0.1.0
 - Runtime: Node.js v22.23.5 on linux/x64
-- Git: not a Git repository
+- Git: 43b90a358deb (feature/extracto)
 - Dependencies: package.json a0f5ccc914b4
 - File src/cart.ts: 9c75aea4f5ca
 - File test/cart.test.ts: ed415acede30

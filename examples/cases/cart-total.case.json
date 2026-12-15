@@ -1,7 +1,7 @@
 {
   "schema": "reprorelay.case/v1",
   "id": "cart-total-7466ea30afc227a4",
-  "createdAt": "2026-12-15T08:09:26.320Z",
+  "createdAt": "2026-12-15T08:13:52.515Z",
   "tool": {
     "name": "reprorelay",
     "version": "0.1.0"
@@ -25,7 +25,11 @@
     "arch": "x64",
     "runnerVersion": "5.1.2"
   },
-  "git": null,
+  "git": {
+    "commit": "43b90a358deb729a0cd1280b877bf0ed2acd7b79",
+    "branch": "feature/extracto",
+    "dirty": false
+  },
   "fingerprints": {
     "dependencies": {
       "manifest": {
@@ -53,7 +57,7 @@
       "cause": "test/cart.test.ts",
       "hash": "7466ea30afc227a4"
     },
-    "excerpt": "AssertionError: expected 94 to be 90 // Object.is equality\n    at <repo>/test/cart.test.ts:15:43\n    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3402:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3397:10)\n    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3381:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3339:10)\n    at file://~/reprorelay/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:3989:64"
+    "excerpt": "AssertionError: expected 94 to be 90 // Object.is equality\n    at <repo>/test/cart.test.ts:15:43\n    … 9 frame(s) from dependencies omitted"
   },
   "attempts": [
     {
