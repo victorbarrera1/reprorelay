@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "reprorelay": {
+      "command": "reprorelay",
+      "args": ["mcp", "--root", "/absolute/path/to/your/repo"]
+    }
+  }
+}
