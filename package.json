@@ -1,0 +1,54 @@
+{
+  "name": "reprorelay",
+  "version": "0.1.0",
+  "description": "Hand a failing test from one coding agent to another as a safe, replayable case file.",
+  "type": "module",
+  "license": "MIT",
+  "author": "victorbarrera1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/victorbarrera1/reprorelay.git"
+  },
+  "keywords": [
+    "mcp",
+    "debugging",
+    "handoff",
+    "vitest",
+    "reproduction",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "cursor"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "reprorelay": "dist/cli.js",
+    "reprorelay-mcp": "dist/mcp.js"
+  },
+  "files": [
+    "dist",
+    "schema",
+    "README.md",
+    "README.es.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pretest": "npm run build",
+    "test": "vitest run",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "test:mcp": "npm run build && node scripts/mcp-smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
