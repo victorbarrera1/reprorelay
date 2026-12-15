@@ -60,7 +60,7 @@ juzgar, y no deja que la ficha decida qué se ejecuta.
 
 ## Instalación
 
-Requisitos: Node.js 20 o superior y un proyecto que use Vitest (el único runner en 0.1.0).
+Requisitos: Node.js 22.12 o superior y un proyecto que use Vitest (el único runner en 0.1.0).
 
 El paquete **todavía no está publicado en npm**. Se instala desde un clon:
 

@@ -21,7 +21,7 @@
     "cursor"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

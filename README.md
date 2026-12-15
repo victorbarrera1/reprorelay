@@ -67,7 +67,7 @@ the case decide what gets executed.
 
 ## Install
 
-Requirements: Node.js 20 or newer, and a project that uses Vitest (the only runner in 0.1.0).
+Requirements: Node.js 22.12 or newer, and a project that uses Vitest (the only runner in 0.1.0).
 
 The package is **not published to npm yet**. Install from a clone:
 

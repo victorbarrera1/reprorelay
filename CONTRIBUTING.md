@@ -13,7 +13,7 @@ npm run test:mcp  # MCP smoke test with the official SDK client
 npm run typecheck
 ```
 
-Node.js 20 or newer. Tests run real Vitest child processes, so they take a few seconds.
+Node.js 22.12 or newer. Tests run real Vitest child processes, so they take a few seconds.
 
 ## Branches and commits
 
