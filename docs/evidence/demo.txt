@@ -1,0 +1,51 @@
+$ npm run demo
+
+> reprorelay@0.1.0 demo
+> npm run build && node scripts/demo.mjs
+
+
+> reprorelay@0.1.0 build
+> tsc -p tsconfig.build.json
+
+
+── Terminal A · capture ──  $ reprorelay capture --test cart-total --out /tmp/reprorelay-demo-CBDisx/handoff/case.json --attempt Rounded each line before summing; total still 94
+ReproRelay capture · cart-total
+Test      test/cart.test.ts › cart > applies a 10% discount to the whole cart
+Status    CAPTURED · Captured AssertionError: expected 94 to be 90 // Object.is equality
+Signature 7466ea30afc227a4 · AssertionError at test/cart.test.ts
+Attempts  1 recorded
+Wrote     /tmp/reprorelay-demo-CBDisx/handoff/case.json and /tmp/reprorelay-demo-CBDisx/handoff/case.md
+
+── Terminal B · replay (no chat history) ──  $ reprorelay replay /tmp/reprorelay-demo-CBDisx/handoff/case.json --expect reproduced
+ReproRelay replay · case cart-total-7466ea30afc227a4
+Test      cart-total (test/cart.test.ts › cart > applies a 10% discount to the whole cart)
+Verdict   REPRODUCED · Same failure reproduced.
+Captured  AssertionError: expected 94 to be 90 // Object.is equality (at test/cart.test.ts)
+Now       AssertionError: expected 94 to be 90 // Object.is equality (at test/cart.test.ts)
+Environment (reported separately from the verdict)
+  runtime       unchanged
+  files         unchanged
+  dependencies  unchanged
+  git           not a repository
+Expected reproduced: matched
+
+── Terminal B ──  fix src/cart.ts: apply the discount to the whole subtotal
+
+── Terminal B · same case after the fix ──  $ reprorelay replay /tmp/reprorelay-demo-CBDisx/handoff/case.json --expect fixed
+ReproRelay replay · case cart-total-7466ea30afc227a4
+Test      cart-total (test/cart.test.ts › cart > applies a 10% discount to the whole cart)
+Verdict   FIXED · The test now passes.
+Captured  AssertionError: expected 94 to be 90 // Object.is equality (at test/cart.test.ts)
+Environment (reported separately from the verdict)
+  runtime       unchanged
+  files         src/cart.ts modified
+  dependencies  unchanged
+  git           not a repository
+Expected fixed: matched
+
+Demo summary
+  PASS  capture
+  PASS  replay before fix = reproduced
+  PASS  replay after fix = fixed
+Demo passed in 2.0s
+exit 0
