@@ -79,7 +79,9 @@ export function redact(text: string, options: RedactOptions = {}): string {
   expanded.sort((a, b) => b.path.length - a.path.length);
   for (const r of expanded) {
     // Windows paths are case-insensitive and runners may print c:\ or C:\.
-    out = out.replace(new RegExp(escapeRegExp(r.path), process.platform === "win32" ? "gi" : "g"), r.label);
+    // Only whole path segments: /Users/runner must not eat part of /Users/runneradmin.
+    const flags = process.platform === "win32" ? "gi" : "g";
+    out = out.replace(new RegExp(`${escapeRegExp(r.path)}(?![\\w.-])`, flags), r.label);
   }
 
   // Generic personal and temporary locations that were not covered above.
