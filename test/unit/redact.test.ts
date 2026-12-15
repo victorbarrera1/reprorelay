@@ -1,7 +1,7 @@
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { clip, redact } from "../../src/redact.js";
+import { clip, redact, trimStack } from "../../src/redact.js";
 
 describe("redact", () => {
   it("replaces the repository root, home and temp paths", () => {
@@ -38,5 +38,28 @@ describe("redact", () => {
     const out = clip("x".repeat(100), 40);
     expect(out.length).toBeLessThanOrEqual(40);
     expect(out).toContain("[truncated]");
+  });
+});
+
+describe("trimStack", () => {
+  it("drops dependency and Node frames and says how many were omitted", () => {
+    const raw = [
+      "AssertionError: expected 94 to be 90",
+      "    at <repo>/test/cart.test.ts:15:43",
+      "    at file://~/app/node_modules/vitest/dist/chunks/run.js:1:2",
+      "    at new Promise (<anonymous>)",
+      "    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)",
+    ].join("\n");
+    expect(trimStack(raw)).toBe(
+      [
+        "AssertionError: expected 94 to be 90",
+        "    at <repo>/test/cart.test.ts:15:43",
+        "    … 3 frame(s) from dependencies omitted",
+      ].join("\n"),
+    );
+  });
+
+  it("leaves text without stack frames unchanged", () => {
+    expect(trimStack("TypeError: boom\nmore detail")).toBe("TypeError: boom\nmore detail");
   });
 });
