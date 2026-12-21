@@ -1,0 +1,29 @@
+── Terminal A · capture ──
+$ reprorelay capture --test cart-total --out handoff/case.json
+ReproRelay capture · cart-total
+Test      test/cart.test.ts › cart > applies a 10% discount to the whole cart
+Status    CAPTURED · Captured AssertionError: expected 94 to be 90 // Object.is equality
+Signature 7466ea30afc227a4 · AssertionError at test/cart.test.ts
+Attempts  1 recorded
+Wrote     handoff/case.json and handoff/case.md
+
+── Terminal B · replay (no chat history) ──
+$ reprorelay replay handoff/case.json --expect reproduced
+ReproRelay replay · case cart-total-7466ea30afc227a4
+Test      cart-total (test/cart.test.ts › cart > applies a 10% discount to the whole cart)
+Verdict   REPRODUCED · Same failure reproduced.
+Captured  AssertionError: expected 94 to be 90 // Object.is equality (at test/cart.test.ts)
+Now       AssertionError: expected 94 to be 90 // Object.is equality (at test/cart.test.ts)
+Environment (reported separately from the verdict)
+  runtime       unchanged
+  files         unchanged
+  dependencies  unchanged
+  git           not a repository
+
+── Terminal B · same case after the fix ──
+$ reprorelay replay handoff/case.json --expect fixed
+Verdict   FIXED · The test now passes.
+Environment (reported separately from the verdict)
+  files         src/cart.ts modified
+
+Demo passed in 1.9s

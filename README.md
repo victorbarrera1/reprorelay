@@ -4,6 +4,8 @@
 
 [Español](README.es.md) · [Docs](docs/) · [Case format](docs/case-format.md) · [Security](docs/security.md)
 
+![reprorelay demo in the terminal](docs/demo.gif)
+
 One agent (or person) finds a bug and captures it into `case.json`. Another agent, in a fresh
 session with no chat history, replays the case and gets a clear verdict: the same failure,
 a different failure, fixed, inconclusive, or incompatible. The case is data only. It never
