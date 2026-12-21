@@ -4,6 +4,8 @@
 
 [English](README.md) · [Documentación](docs/) · [Formato de la ficha](docs/case-format.md) · [Seguridad](docs/security.md)
 
+![demo de reprorelay en la terminal](docs/demo.gif)
+
 Un agente (o una persona) encuentra un error y lo captura en `case.json`. Otro agente, en una
 sesión nueva y sin historial de chat, repite la ficha y recibe un veredicto claro: el mismo
 fallo, un fallo distinto, corregido, inconcluso o incompatible. La ficha solo trae datos y nunca
